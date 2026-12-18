@@ -3,123 +3,183 @@ schema_version: 1
 context:
   name: OpenImageDenoise
   version: "2.5.1"
+  base_build_number: 1
 
-package:
-  name: ${{ name|lower }}
+recipe:
+  name: openimagedenoise-split
   version: ${{ version }}
 
 source:
-  - url: https://github.com/RenderKit/oidn/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: b8e129690e34608429b21361e9a56dabfb99ef848c1d602bd78d583577ca8d29
-
-  # The weight files below are fetched from a separate oidn-weights repository and are not
-  # versioned in sync with the main OIDN release. When updating the port version, find the
-  # correct commit hash for the oidn-weights repository by checking the submodule pointer
-  # in the upstream oidn repository:
-  #
-  #   git clone https://github.com/RenderKit/oidn.git
-  #   cd oidn
-  #   git checkout v<VERSION>
-  #   git submodule status  # look for the hash next to "weights"
-  #
-  # Then update the commit hash in all URLs below and regenerate all sha256 values accordingly.
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_alb.tza
-    sha256: 752c9a8d57884d660ae375a7c853cad8a44f77d559bb282f0ef39f8e758601a4
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_alb_large.tza
-    sha256: a8efbe6eed511f41c8f5ff9145923214cefb0703cf91a3b00a1dc131ade1600a
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr.tza
-    sha256: a097e8fe9b1ba71ec43cde3e6df3fcf54fa4f8f2f4dd41eac01d0a76a16261e3
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr_small.tza
-    sha256: c9171947f2bceb4367725b7a0d5b4e0d663ac44108386af42f1b49e4361952e7
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr_alb.tza
-    sha256: a8e4fbbd3a794e0098f88e23882faf5459840bda5b0ff39f22bcaaf2cfd03b5a
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr_alb_small.tza
-    sha256: 1f3839dfc949e969bc5ad4d600e85bfa96187e0cb5ffee2f4715c791e6221fba
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr_alb_nrm.tza
-    sha256: e586ef2ff48d7fbb7611986405220ed8fc5c13ca79bfc40be4dc742fbf959e1a
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr_alb_nrm_small.tza
-    sha256: 980ea307e7825cae23ed8b1addf8de62ece84b61094795a5631ebf1c91b2e1a7
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr_calb_cnrm.tza
-    sha256: d0057057bd76c64e3e67b449728ef8f4fd2f11ccfb74c1e59b9d50dafd50ee0e
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr_calb_cnrm_small.tza
-    sha256: a6c43bfdbff01bdd8a9c777e139720f9e58b872a50c8db07079bddd007482dc5
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_hdr_calb_cnrm_large.tza
-    sha256: 08130cdc4f33b7a513d0073757f089ac830f900613bb5bad72ca42c52b934465
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_ldr.tza
-    sha256: ad35b8fe765d453ade41861e90ee1da66e0b5fe35136de7763b64098a682e3ab
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_ldr_small.tza
-    sha256: d50ad6ca693ec8f2bdfac5d4657c4cb7c0763b20a9768e66f0402a00046b704c
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_ldr_alb.tza
-    sha256: d7402ccf5dc632bb2a6b14917f0bc143315765e29dd2227533ce3e75546d0e4c
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_ldr_alb_small.tza
-    sha256: 1deb0b14b52368140e92cdff59469e37ff2922cda78d0872aa0a78234b879fb1
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_ldr_alb_nrm.tza
-    sha256: eae7f05c02ed49c0b267454818013736a0bdd90483dae2ffd7a120acff87cc0b
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_ldr_alb_nrm_small.tza
-    sha256: 919609e048fe78fa1d60afe562f10daf1552872542f6eda6703d48e1c99426f1
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_ldr_calb_cnrm.tza
-    sha256: 165d86fe5d13de1f623d45eb9cdd2202d4b8a0e1500b136c464739020cf8f4ce
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_ldr_calb_cnrm_small.tza
-    sha256: 3777cc3446e9cee4cfc0f577b717068466bc72d8a344748a01266882dd7a398a
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_nrm.tza
-    sha256: fb8f7f5571332b602406f88a0b570d809dd3c06aebb530f5d048828f57490bc7
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rt_nrm_large.tza
-    sha256: 8ac7705ec5ac303116b40ad2f0880cd741ed1f4280828bf2f18f7635c3377257
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rtlightmap_hdr.tza
-    sha256: 5f9757cb6a3d6c966cbd50dcd0cbffef88fe78f80cb7bf45ca99bcbd4ff1292d
-    target_directory: weights
-  - url: https://media.githubusercontent.com/media/RenderKit/oidn-weights/28883d1769d5930e13cf7f1676dd852bd81ed9e7/rtlightmap_dir.tza
-    sha256: 3fa8be25ea8ef4db87d2db5b85df63cfb251ca736d1075b787c56a6cc9c8541c
-    target_directory: weights
+  # The release tarball bundles the weights and the composable_kernel and cutlass
+  # submodules that the HIP and CUDA devices need. The tag archive has none of them.
+  - url: https://github.com/RenderKit/oidn/releases/download/v${{ version }}/oidn-${{ version }}.src.tar.gz
+    sha256: e71fd043a70f1cc80e301d1b90df6c1f536098c4dd94baa612742f6db3369c36
 
 build:
-  number: 0
+  number: ${{ base_build_number }}
+  skip:
+    - cuda_compiler_version != (cuda_compiler_version_min if (linux and x86_64) or win else "None")
+    - (hip_compiler_version != "None") != (linux and x86_64)
 
-requirements:
-  build:
-    - ${{ compiler("cxx") }}
-    - ${{ stdlib("c") }}
-    - cmake
-    - ispc
-    - ninja
-    - python *
-  host:
-    - ${{ "openimageio" if unix }}
-    - tbb-devel
-  run_exports:
-    - ${{ pin_subpackage(name|lower, upper_bound="x") }}
+outputs:
+  # The core is built with every GPU device the platform supports, so OpenImageDenoise/config.h
+  # defines OIDN_DEVICE_HIP (linux-64) and OIDN_DEVICE_CUDA.
+  # conda-forge has no HIP compiler for Windows yet.
+  # The core loads each device module at runtime and skips the ones that are not
+  # installed, so the GPU modules ship as optional packages.
+  - staging:
+      name: openimagedenoise-build
+    build:
+      script:
+        file: build
+    requirements:
+      build:
+        - ${{ compiler("cxx") }}
+        - ${{ stdlib("c") }}
+        - cmake
+        - ispc
+        - ninja
+        - python *
+        - if: cuda_compiler_version != "None"
+          then: ${{ compiler("cuda") }}
+        - if: hip_compiler_version != "None"
+          then: ${{ compiler("hip") }}
+      host:
+        - ${{ "openimageio" if unix }}
+        # OpenImageIOConfig.cmake calls find_dependency(fmt)
+        - ${{ "fmt" if unix }}
+        - tbb-devel
+        - ${{ "hip-devel" if hip_compiler_version != "None" }}
+        - if: win
+          then:
+            - cuda-version 12.9.*
+            # Also provides cuda.lib for the CUDA driver API.
+            - cuda-cudart-dev
+      ignore_run_exports:
+        # The CUDA device uses the driver API and does not need the CUDA runtime.
+        # Only openimagedenoise-device-cuda requires CUDA, through __cuda.
+        from_package:
+          - cuda-cudart-dev
+        by_name:
+          - cuda-version
+          # Only openimagedenoise-device-hip requires the HIP runtime.
+          - ${{ "hip-runtime-amd" if linux }}
+          - ${{ "rocm-core" if linux }}
 
-tests:
-  - package_contents:
-      lib:
-        - OpenImageDenoise
-        - OpenImageDenoise_core
-        - ${{ "OpenImageDenoise_device_cpu" if not win }}
-      include:
-        - OpenImageDenoise/oidn.hpp
-  - script:
-      - oidnTest
+  - package:
+      name: libopenimagedenoise
+    inherit: openimagedenoise-build
+    build:
+      files:
+        include:
+          - "**"
+        exclude:
+          - "**/*OpenImageDenoise_device_hip*"
+          - "**/*OpenImageDenoise_device_cuda*"
+          - "**/oidnTest*"
+          - "**/oidnBenchmark*"
+          # Regenerated by gdk-pixbuf when the host environment is installed
+          - "lib/gdk-pixbuf-2.0/**"
+    requirements:
+      run_exports:
+        # Dependents get openimagedenoise, which adds the GPU devices the machine supports.
+        # A plain spec, because pin_subpackage would make the outputs depend on each other.
+        - openimagedenoise >=${{ version }},<${{ (version | split(".") | first | int) + 1 }}.0a0
+    tests:
+      - package_contents:
+          lib:
+            - OpenImageDenoise
+            - OpenImageDenoise_core
+            - ${{ "OpenImageDenoise_device_cpu" if not win }}
+          include:
+            - OpenImageDenoise/oidn.hpp
+          bin:
+            - oidnDenoise
+
+  - package:
+      name: openimagedenoise-tests
+    inherit: openimagedenoise-build
+    build:
+      files:
+        - ${{ "Library/bin/oidnTest.exe" if win else "bin/oidnTest" }}
+        - ${{ "Library/bin/oidnBenchmark.exe" if win else "bin/oidnBenchmark" }}
+    requirements:
+      run:
+        - ${{ pin_subpackage("libopenimagedenoise", exact=True) }}
+        # Test the GPU devices the machine supports, and the CPU fallback on machines without
+        # one. The build string excludes the earlier openimagedenoise builds that ship the library.
+        - openimagedenoise ==${{ version }} *_${{ base_build_number }}
+    tests:
+      - script:
+          - oidnTest
+
+  - package:
+      name: openimagedenoise-device-hip
+    inherit:
+      from: openimagedenoise-build
+      run_exports: false
+    build:
+      skip: not (linux and x86_64)
+      files:
+        - ${{ "Library/bin/OpenImageDenoise_device_hip.dll" if win else "lib/libOpenImageDenoise_device_hip.so*" }}
+    requirements:
+      host:
+        # Its run_exports add hip-runtime-amd, which provides libamdhip64.
+        - ${{ "hip-devel" if linux }}
+      run:
+        # The HIP runtime comes with the AMD GPU driver on Windows and from hip-runtime-amd on
+        # Linux. Without an AMD GPU the core skips this module, so it does not require __amdgpu.
+        # The hip builds of openimagedenoise add it on machines that have one.
+        - ${{ pin_subpackage("libopenimagedenoise", exact=True) }}
+    tests:
+      - package_contents:
+          files:
+            - ${{ "Library/bin/OpenImageDenoise_device_hip.dll" if win else "lib/libOpenImageDenoise_device_hip.so*" }}
+
+  - package:
+      name: openimagedenoise-device-cuda
+    inherit:
+      from: openimagedenoise-build
+      run_exports: false
+    build:
+      skip: not (linux and x86_64) and not win
+      files:
+        - ${{ "Library/bin/OpenImageDenoise_device_cuda.dll" if win else "lib/libOpenImageDenoise_device_cuda.so*" }}
+      dynamic_linking:
+        # libcuda comes with the NVIDIA driver, not from a package.
+        missing_dso_allowlist:
+          - "*/libcuda.so*"
+    requirements:
+      run:
+        - ${{ pin_subpackage("libopenimagedenoise", exact=True) }}
+        # The module uses only the CUDA driver API, which comes with the NVIDIA driver.
+        # It contains only SASS, which runs on any CUDA 12 driver through minor version compatibility.
+        - __cuda >=12
+    tests:
+      - package_contents:
+          files:
+            - ${{ "Library/bin/OpenImageDenoise_device_cuda.dll" if win else "lib/libOpenImageDenoise_device_cuda.so*" }}
+
+  # Selects the GPU devices for the machine. The GPU builds require the matching virtual
+  # packages, and their higher build numbers make solvers prefer them over the cpu build.
+  - package:
+      name: openimagedenoise
+    build:
+      number: ${{ base_build_number + (200 if oidn_gpu_devices == "hip_cuda" else 0 if oidn_gpu_devices == "cpu" else 100) }}
+      string: ${{ oidn_gpu_devices }}_h${{ hash }}_${{ base_build_number }}
+    requirements:
+      run:
+        - ${{ pin_subpackage("libopenimagedenoise", exact=True) }}
+        - if: oidn_gpu_devices in ["hip", "hip_cuda"]
+          then:
+            - ${{ pin_subpackage("openimagedenoise-device-hip", exact=True) }}
+            - __amdgpu
+        - if: oidn_gpu_devices in ["cuda", "hip_cuda"]
+          then:
+            - ${{ pin_subpackage("openimagedenoise-device-cuda", exact=True) }}
+            - __cuda >=12
+      run_exports:
+        - ${{ pin_subpackage("openimagedenoise", upper_bound="x") }}
 
 about:
   homepage: https://www.openimagedenoise.org

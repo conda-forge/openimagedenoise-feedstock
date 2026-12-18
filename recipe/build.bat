@@ -5,6 +5,7 @@ cmake -S . -B build -G Ninja ^
     %CMAKE_ARGS% ^
     -DBUILD_SHARED_LIBS=ON ^
     -DOIDN_DEVICE_CPU=ON ^
+    -DOIDN_DEVICE_CUDA=ON ^
     -DOIDN_FILTER_RT=ON ^
     -DOIDN_FILTER_RTLIGHTMAP=ON ^
     -DOIDN_APPS=ON ^

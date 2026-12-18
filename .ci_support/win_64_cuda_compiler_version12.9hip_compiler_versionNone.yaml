@@ -1,0 +1,25 @@
+c_stdlib:
+- vs
+channel_sources:
+- conda-forge
+channel_targets:
+- conda-forge main
+cuda_compiler:
+- cuda-nvcc
+cuda_compiler_version:
+- '12.9'
+cuda_compiler_version_min:
+- '12.9'
+cxx_compiler:
+- vs
+cxx_compiler_version:
+- '2022'
+hip_compiler_version:
+- None
+oidn_gpu_devices:
+- cpu
+- cuda
+target_platform:
+- win-64
+tbb_devel:
+- '2023'

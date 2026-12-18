@@ -1,0 +1,10 @@
+# Builds of openimagedenoise, by the GPU devices they add to libopenimagedenoise.
+oidn_gpu_devices:
+  - cpu
+  - if: linux and x86_64
+    then:
+      - hip
+      - cuda
+      - hip_cuda
+  - if: win
+    then: cuda
